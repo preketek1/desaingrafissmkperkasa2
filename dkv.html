@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Desain Grafis - Kelas XI TKJ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-8px); }
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes colorShift {
+            0% { background: linear-gradient(45deg, #ff6b6b, #4ecdc4); }
+            25% { background: linear-gradient(45deg, #4ecdc4, #45b7d1); }
+            50% { background: linear-gradient(45deg, #45b7d1, #96ceb4); }
+            75% { background: linear-gradient(45deg, #96ceb4, #ffeaa7); }
+            100% { background: linear-gradient(45deg, #ffeaa7, #ff6b6b); }
+        }
+        .float { animation: float 3s ease-in-out infinite; }
+        .pulse { animation: pulse 2s ease-in-out infinite; }
+        .slide-in { animation: slideIn 0.8s ease-out; }
+        .bounce { animation: bounce 2s infinite; }
+        .rotate { animation: rotate 4s linear infinite; }
+        .color-shift { animation: colorShift 8s ease-in-out infinite; }
+        
+        .design-grid {
+            background-image: 
+                linear-gradient(to right, #e3f2fd 1px, transparent 1px),
+                linear-gradient(to bottom, #e3f2fd 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .typing-animation {
+            overflow: hidden;
+            border-right: 3px solid #ff6b6b;
+            white-space: nowrap;
+            animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #ff6b6b; }
+        }
+
+        .color-wheel {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                red, orange, yellow, lime, cyan, blue, magenta, red
+            );
+            animation: rotate 10s linear infinite;
+        }
+
+        .design-tool {
+            transition: all 0.3s ease;
+        }
+        
+        .design-tool:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .network-node {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .network-connection {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: networkFlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes networkFlow {
+            0% { stroke-dashoffset: 100; }
+            50% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -100; }
+        }
+
+        .portfolio-item {
+            transform: perspective(1000px) rotateY(0deg);
+            transition: transform 0.6s;
+        }
+        
+        .portfolio-item:hover {
+            transform: perspective(1000px) rotateY(10deg);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-100 via-pink-50 to-blue-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 text-white p-6 shadow-2xl">
+        <div class="container mx-auto text-center">
+            <h1 class="text-4xl font-bold mb-2 bounce">🎨 Pembelajaran Desain Grafis</h1>
+            <p class="text-xl">SMK PERKASA 2 SUMEDANG - Kelas XI TKJ (Teknik Komputer Jaringan)</p>
+            <div class="mt-4 flex justify-center space-x-4">
+                <div class="text-2xl float">🖥️</div>
+                <div class="text-2xl float" style="animation-delay: 0.5s;">🎨</div>
+                <div class="text-2xl float" style="animation-delay: 1s;">🌐</div>
+            </div>
+        </div>
+    </header>
+    <a href="index.html" class="inline-block mt-6 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+        ⬅️ Kembali ke Pilihan Jurusan
+      </a>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center space-x-2 py-4">
+                <button onclick="showSection('overview')" class="nav-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-full m-1 transition-all duration-300">🎯 Ringkasan</button>
+                <button onclick="showSection('curriculum')" class="nav-btn bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-full m-1 transition-all duration-300">📚 Kurikulum</button>
+                <button onclick="showSection('tools')" class="nav-btn bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-full m-1 transition-all duration-300">🛠️ Tools</button>
+                <button onclick="showSection('animation')" class="nav-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full m-1 transition-all duration-300">🎬 Animasi</button>
+                <button onclick="showSection('quiz')" class="nav-btn bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-full m-1 transition-all duration-300">🧠 Kuis</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Overview Section -->
+        <section id="overview" class="section-content">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 mb-8 slide-in">
+                <h2 class="text-3xl font-bold text-center mb-6 text-purple-600">🎯 Tujuan Pembelajaran Desain Grafis untuk TKJ</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold mb-4 text-purple-700 flex items-center">
+                            <span class="mr-2 pulse">🎨</span> Kompetensi Desain:
+                        </h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Menguasai prinsip dasar desain grafis</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Memahami teori warna dan tipografi</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Menggunakan software desain profesional</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Membuat desain untuk media digital</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Merancang UI/UX untuk aplikasi jaringan</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-r from-blue-50 to-green-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold mb-4 text-blue-700 flex items-center">
+                            <span class="mr-2 rotate">🌐</span> Aplikasi untuk TKJ:
+                        </h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Desain infografis topologi jaringan</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Interface dashboard monitoring</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Poster edukasi keamanan jaringan</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Logo dan branding tim TKJ</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Presentasi teknis yang menarik</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Design Principles Visualization -->
+                <div class="mt-8 bg-gradient-to-r from-pink-50 to-purple-50 p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold mb-4 text-pink-700 text-center">🎨 Prinsip Dasar Desain Grafis</h3>
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <div class="text-center design-tool">
+                            <div class="text-4xl mb-2 float">⚖️</div>
+                            <p class="text-sm font-semibold text-pink-600">Balance</p>
+                            <p class="text-xs text-pink-500">Keseimbangan visual</p>
+                        </div>
+                        <div class="text-center design-tool">
+                            <div class="text-4xl mb-2 float" style="animation-delay: 0.5s;">🎯</div>
+                            <p class="text-sm font-semibold text-pink-600">Contrast</p>
+                            <p class="text-xs text-pink-500">Perbedaan yang jelas</p>
+                        </div>
+                        <div class="text-center design-tool">
+                            <div class="text-4xl mb-2 float" style="animation-delay: 1s;">🔄</div>
+                            <p class="text-sm font-semibold text-pink-600">Repetition</p>
+                            <p class="text-xs text-pink-500">Konsistensi elemen</p>
+                        </div>
+                        <div class="text-center design-tool">
+                            <div class="text-4xl mb-2 float" style="animation-delay: 1.5s;">📐</div>
+                            <p class="text-sm font-semibold text-pink-600">Alignment</p>
+                            <p class="text-xs text-pink-500">Penataan yang rapi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Curriculum Section -->
+        <section id="curriculum" class="section-content hidden">
+            <div class="grid gap-6">
+                <!-- Semester Overview -->
+                <div class="bg-white rounded-3xl shadow-2xl p-6 slide-in">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-600 flex items-center">
+                        <span class="text-3xl mr-3 pulse">📅</span> Kurikulum Semester Ganjil
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-purple-700 mb-3">🎯 Minggu 1-8 (Dasar-dasar):</h4>
+                            <div class="space-y-3">
+                                <div class="bg-purple-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-purple-700">1. Pengenalan Desain Grafis</h5>
+                                    <p class="text-sm text-purple-600">Memahami prinsip dasar dan sejarah desain</p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-purple-700">2. Sejarah & Perkembangan</h5>
+                                    <p class="text-sm text-purple-600">Evolusi dari manual ke digital</p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-purple-700">3. Teori Warna</h5>
+                                    <p class="text-sm text-purple-600">Eksperimen kombinasi warna</p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-purple-700">4. Tipografi Dasar</h5>
+                                    <p class="text-sm text-purple-600">Font, typeface, dan layout</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-pink-700 mb-3">🛠️ Minggu 9-16 (Praktik):</h4>
+                            <div class="space-y-3">
+                                <div class="bg-pink-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-pink-700">5-7. Software & Teknik</h5>
+                                    <p class="text-sm text-pink-600">Canva, CorelDRAW, Photoshop</p>
+                                </div>
+                                <div class="bg-pink-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-pink-700">8. Poster Edukasi Jaringan</h5>
+                                    <p class="text-sm text-pink-600">Mini project untuk TKJ</p>
+                                </div>
+                                <div class="bg-pink-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-pink-700">9. UTS</h5>
+                                    <p class="text-sm text-pink-600">Evaluasi teori & praktik</p>
+                                </div>
+                                <div class="bg-pink-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-pink-700">10-16. Project Lanjutan</h5>
+                                    <p class="text-sm text-pink-600">Media sosial, infografis, UI</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Curriculum -->
+                <div class="bg-white rounded-3xl shadow-2xl p-6 slide-in">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-600 flex items-center">
+                        <span class="text-3xl mr-3">📋</span> Rincian Materi Pembelajaran
+                    </h3>
+                    
+                    <!-- Week 1-4 -->
+                    <div class="mb-6">
+                        <h4 class="font-bold text-blue-700 mb-3 bg-blue-50 p-3 rounded-lg">🎨 Minggu 1-4: Fondasi Desain</h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-blue-50 p-4 rounded-xl">
+                                <h5 class="font-semibold text-blue-700 mb-2">Minggu 1: Pengenalan Desain Grafis</h5>
+                                <ul class="text-sm text-blue-600 space-y-1">
+                                    <li>• Definisi dan ruang lingkup desain grafis</li>
+                                    <li>• Peran desainer dalam industri TKJ</li>
+                                    <li>• Prinsip dasar: Balance, Contrast, Emphasis</li>
+                                    <li>• Studi kasus: Desain untuk teknologi</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-xl">
+                                <h5 class="font-semibold text-green-700 mb-2">Minggu 2: Sejarah & Perkembangan</h5>
+                                <ul class="text-sm text-green-600 space-y-1">
+                                    <li>• Era manual: Typesetting & Layout</li>
+                                    <li>• Revolusi digital: Desktop Publishing</li>
+                                    <li>• Era internet: Web & Mobile Design</li>
+                                    <li>• Tren masa depan: AI & VR Design</li>
+                                </ul>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-xl">
+                                <h5 class="font-semibold text-yellow-700 mb-2">Minggu 3: Teori Warna</h5>
+                                <ul class="text-sm text-yellow-600 space-y-1">
+                                    <li>• Color wheel & harmoni warna</li>
+                                    <li>• RGB vs CMYK untuk digital/print</li>
+                                    <li>• Psikologi warna dalam branding</li>
+                                    <li>• Praktik: Palet warna untuk UI jaringan</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-50 p-4 rounded-xl">
+                                <h5 class="font-semibold text-red-700 mb-2">Minggu 4: Tipografi Dasar</h5>
+                                <ul class="text-sm text-red-600 space-y-1">
+                                    <li>• Serif vs Sans-serif</li>
+                                    <li>• Hierarchy & readability</li>
+                                    <li>• Font pairing techniques</li>
+                                    <li>• Typography untuk interface teknis</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 5-8 -->
+                    <div class="mb-6">
+                        <h4 class="font-bold text-purple-700 mb-3 bg-purple-50 p-3 rounded-lg">🛠️ Minggu 5-8: Tools & Teknik</h4>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-purple-50 p-4 rounded-xl">
+                                <h5 class="font-semibold text-purple-700 mb-2">Minggu 5-6: Software Desain</h5>
+                                <ul class="text-sm text-purple-600 space-y-1">
+                                    <li>• Canva: Quick design & templates</li>
+                                    <li>• CorelDRAW: Vector graphics</li>
+                                    <li>• Photoshop: Photo editing & raster</li>
+                                    <li>• Hands-on practice sessions</li>
+                                </ul>
+                            </div>
+                            <div class="bg-indigo-50 p-4 rounded-xl">
+                                <h5 class="font-semibold text-indigo-700 mb-2">Minggu 7: Raster vs Vector</h5>
+                                <ul class="text-sm text-indigo-600 space-y-1">
+                                    <li>• Bitmap: Pixel-based images</li>
+                                    <li>• Vector: Scalable graphics</li>
+                                    <li>• When to use each format</li>
+                                    <li>• Practice: Logo & icon design</li>
+                                </ul>
+                            </div>
+                            <div class="bg-teal-50 p-4 rounded-xl">
+                                <h5 class="font-semibold text-teal-700 mb-2">Minggu 8: Mini Project</h5>
+                                <ul class="text-sm text-teal-600 space-y-1">
+                                    <li>• Poster edukasi keamanan jaringan</li>
+                                    <li>• Flyer workshop TKJ</li>
+                                    <li>• Peer review & feedback</li>
+                                    <li>• Portfolio documentation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 9-16 -->
+                    <div>
+                        <h4 class="font-bold text-green-700 mb-3 bg-green-50 p-3 rounded-lg">🚀 Minggu 9-16: Project & Portfolio</h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="space-y-3">
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-green-700">Minggu 10: Desain Media Sosial</h5>
+                                    <p class="text-sm text-green-600">Instagram/Facebook posts untuk promosi TKJ</p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-green-700">Minggu 11: Infografis</h5>
+                                    <p class="text-sm text-green-600">Topologi jaringan & troubleshooting guide</p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-green-700">Minggu 12: Logo Design</h5>
+                                    <p class="text-sm text-green-600">Branding untuk tim/event TKJ</p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-green-700">Minggu 13: UI Design</h5>
+                                    <p class="text-sm text-green-600">Dashboard monitoring jaringan</p>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-orange-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-orange-700">Minggu 14: Finalisasi Portfolio</h5>
+                                    <p class="text-sm text-orange-600">Kompilasi semua karya dalam portfolio digital</p>
+                                </div>
+                                <div class="bg-orange-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-orange-700">Minggu 15: Presentasi Project</h5>
+                                    <p class="text-sm text-orange-600">Showcase hasil desain & proses kreatif</p>
+                                </div>
+                                <div class="bg-orange-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-orange-700">Minggu 16: UAS</h5>
+                                    <p class="text-sm text-orange-600">Evaluasi project & refleksi pembelajaran</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section id="tools" class="section-content hidden">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 slide-in">
+                <h2 class="text-3xl font-bold text-center mb-6 text-blue-600">🛠️ Software & Tools Desain Grafis</h2>
+                
+                <!-- Design Software Comparison -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="design-tool bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl">
+                        <div class="text-center mb-4">
+                            <div class="text-6xl mb-2 pulse">🎨</div>
+                            <h3 class="text-xl font-bold text-blue-700">Canva</h3>
+                            <p class="text-sm text-blue-600">Beginner-Friendly</p>
+                        </div>
+                        <div class="space-y-2">
+                            <h4 class="font-semibold text-blue-700">✨ Keunggulan:</h4>
+                            <ul class="text-sm text-blue-600 space-y-1">
+                                <li>• Template siap pakai</li>
+                                <li>• Drag & drop interface</li>
+                                <li>• Kolaborasi online</li>
+                                <li>• Perfect untuk social media</li>
+                            </ul>
+                            <h4 class="font-semibold text-blue-700 mt-3">🎯 Cocok untuk:</h4>
+                            <ul class="text-sm text-blue-600 space-y-1">
+                                <li>• Poster & flyer</li>
+                                <li>• Social media posts</li>
+                                <li>• Presentasi</li>
+                                <li>• Infografis sederhana</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="design-tool bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-2xl">
+                        <div class="text-center mb-4">
+                            <div class="text-6xl mb-2 pulse" style="animation-delay: 0.5s;">🖼️</div>
+                            <h3 class="text-xl font-bold text-green-700">CorelDRAW</h3>
+                            <p class="text-sm text-green-600">Vector Graphics</p>
+                        </div>
+                        <div class="space-y-2">
+                            <h4 class="font-semibold text-green-700">✨ Keunggulan:</h4>
+                            <ul class="text-sm text-green-600 space-y-1">
+                                <li>• Vector-based design</li>
+                                <li>• Scalable graphics</li>
+                                <li>• Professional typography</li>
+                                <li>• Print-ready output</li>
+                            </ul>
+                            <h4 class="font-semibold text-green-700 mt-3">🎯 Cocok untuk:</h4>
+                            <ul class="text-sm text-green-600 space-y-1">
+                                <li>• Logo design</li>
+                                <li>• Branding materials</li>
+                                <li>• Vector illustrations</li>
+                                <li>• Print layouts</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="design-tool bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-2xl">
+                        <div class="text-center mb-4">
+                            <div class="text-6xl mb-2 pulse" style="animation-delay: 1s;">📸</div>
+                            <h3 class="text-xl font-bold text-purple-700">Photoshop</h3>
+                            <p class="text-sm text-purple-600">Photo Editing</p>
+                        </div>
+                        <div class="space-y-2">
+                            <h4 class="font-semibold text-purple-700">✨ Keunggulan:</h4>
+                            <ul class="text-sm text-purple-600 space-y-1">
+                                <li>• Advanced photo editing</li>
+                                <li>• Layer-based workflow</li>
+                                <li>• Powerful filters & effects</li>
+                                <li>• Industry standard</li>
+                            </ul>
+                            <h4 class="font-semibold text-purple-700 mt-3">🎯 Cocok untuk:</h4>
+                            <ul class="text-sm text-purple-600 space-y-1">
+                                <li>• Photo manipulation</li>
+                                <li>• Digital art</li>
+                                <li>• Web graphics</li>
+                                <li>• UI mockups</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Color Theory Interactive -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold mb-4 text-pink-600 text-center">🌈 Teori Warna Interaktif</h3>
+                    <div class="bg-gradient-to-r from-pink-50 to-purple-50 p-6 rounded-2xl">
+                        <div class="flex justify-center items-center space-x-8">
+                            <div class="text-center">
+                                <div class="color-wheel mx-auto mb-4"></div>
+                                <p class="font-semibold text-pink-700">Color Wheel</p>
+                                <p class="text-sm text-pink-600">Roda warna dasar</p>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg">
+                                    <h4 class="font-semibold text-purple-700 mb-2">🎨 Harmoni Warna:</h4>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div class="text-center p-2 bg-red-100 rounded">
+                                            <div class="w-8 h-8 bg-red-500 rounded-full mx-auto mb-1"></div>
+                                            <p class="text-xs">Monochromatic</p>
+                                        </div>
+                                        <div class="text-center p-2 bg-blue-100 rounded">
+                                            <div class="flex justify-center space-x-1 mb-1">
+                                                <div class="w-4 h-4 bg-blue-500 rounded-full"></div>
+                                                <div class="w-4 h-4 bg-orange-500 rounded-full"></div>
+                                            </div>
+                                            <p class="text-xs">Complementary</p>
+                                        </div>
+                                        <div class="text-center p-2 bg-green-100 rounded">
+                                            <div class="flex justify-center space-x-1 mb-1">
+                                                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                                <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                                <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                            </div>
+                                            <p class="text-xs">Triadic</p>
+                                        </div>
+                                        <div class="text-center p-2 bg-purple-100 rounded">
+                                            <div class="flex justify-center space-x-1 mb-1">
+                                                <div class="w-3 h-3 bg-purple-500 rounded-full"></div>
+                                                <div class="w-3 h-3 bg-pink-500 rounded-full"></div>
+                                                <div class="w-3 h-3 bg-blue-500 rounded-full"></div>
+                                            </div>
+                                            <p class="text-xs">Analogous</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typography Showcase -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-green-600 text-center">📝 Tipografi untuk TKJ</h3>
+                    <div class="bg-gradient-to-r from-green-50 to-blue-50 p-6 rounded-2xl">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-green-700 mb-3">🔤 Jenis Font:</h4>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-3 rounded-lg">
+                                        <h5 class="font-serif text-lg text-green-700">Serif Font</h5>
+                                        <p class="text-sm text-green-600">Formal, tradisional - untuk dokumen resmi</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg">
+                                        <h5 class="font-sans text-lg text-blue-700">Sans-serif Font</h5>
+                                        <p class="text-sm text-blue-600">Modern, clean - untuk UI/digital</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg">
+                                        <h5 class="font-mono text-lg text-purple-700">Monospace Font</h5>
+                                        <p class="text-sm text-purple-600">Technical - untuk code/data</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-blue-700 mb-3">📐 Hierarchy Example:</h4>
+                                <div class="bg-white p-4 rounded-lg">
+                                    <h1 class="text-2xl font-bold text-gray-800 mb-2">Network Security</h1>
+                                    <h2 class="text-lg font-semibold text-gray-700 mb-2">Best Practices</h2>
+                                    <h3 class="text-base font-medium text-gray-600 mb-2">Firewall Configuration</h3>
+                                    <p class="text-sm text-gray-600 mb-2">Proper firewall setup is essential for network security...</p>
+                                    <p class="text-xs text-gray-500">Last updated: March 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animation Section -->
+        <section id="animation" class="section-content hidden">
+            <div class="bg-white rounded-3xl shadow-2xl p-8">
+                <h2 class="text-3xl font-bold text-center mb-6 text-green-600">🎬 Animasi Pembelajaran Desain Grafis</h2>
+                
+                <!-- Design Process Animation -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-600">🎨 Proses Desain Kreatif</h3>
+                    <div class="bg-blue-50 p-6 rounded-2xl">
+                        <div class="flex justify-center items-center space-x-6 overflow-x-auto">
+                            <div class="flex flex-col items-center min-w-max">
+                                <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white text-2xl mb-2 pulse">💡</div>
+                                <p class="text-sm font-semibold text-blue-700">Ideation</p>
+                                <p class="text-xs text-blue-600">Brainstorming ide</p>
+                            </div>
+                            <div class="text-2xl text-gray-400">→</div>
+                            <div class="flex flex-col items-center min-w-max">
+                                <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white text-2xl mb-2 pulse" style="animation-delay: 0.5s;">✏️</div>
+                                <p class="text-sm font-semibold text-purple-700">Sketching</p>
+                                <p class="text-xs text-purple-600">Sketsa awal</p>
+                            </div>
+                            <div class="text-2xl text-gray-400">→</div>
+                            <div class="flex flex-col items-center min-w-max">
+                                <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl mb-2 pulse" style="animation-delay: 1s;">🖥️</div>
+                                <p class="text-sm font-semibold text-green-700">Digital Design</p>
+                                <p class="text-xs text-green-600">Eksekusi digital</p>
+                            </div>
+                            <div class="text-2xl text-gray-400">→</div>
+                            <div class="flex flex-col items-center min-w-max">
+                                <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center text-white text-2xl mb-2 pulse" style="animation-delay: 1.5s;">🔄</div>
+                                <p class="text-sm font-semibold text-red-700">Revision</p>
+                                <p class="text-xs text-red-600">Perbaikan</p>
+                            </div>
+                            <div class="text-2xl text-gray-400">→</div>
+                            <div class="flex flex-col items-center min-w-max">
+                                <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center text-white text-2xl mb-2 pulse" style="animation-delay: 2s;">✅</div>
+                                <p class="text-sm font-semibold text-orange-700">Final</p>
+                                <p class="text-xs text-orange-600">Hasil akhir</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Network Topology Design Animation -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-600">🌐 Desain Infografis Topologi Jaringan</h3>
+                    <div class="bg-purple-50 p-6 rounded-2xl">
+                        <div class="design-grid bg-white border-2 border-purple-300 mx-auto rounded-lg" style="width: 600px; height: 400px; position: relative;">
+                            <svg width="600" height="400" style="position: absolute; top: 0; left: 0;">
+                                <!-- Network devices -->
+                                <g class="network-node">
+                                    <rect x="50" y="50" width="80" height="60" fill="#e3f2fd" stroke="#1976d2" stroke-width="2" rx="10"/>
+                                    <text x="90" y="75" text-anchor="middle" fill="#1976d2" font-size="12" font-weight="bold">Router</text>
+                                    <text x="90" y="90" text-anchor="middle" fill="#1976d2" font-size="10">🌐</text>
+                                </g>
+                                
+                                <g class="network-node" style="animation-delay: 0.5s;">
+                                    <rect x="250" y="50" width="80" height="60" fill="#e8f5e8" stroke="#388e3c" stroke-width="2" rx="10"/>
+                                    <text x="290" y="75" text-anchor="middle" fill="#388e3c" font-size="12" font-weight="bold">Switch</text>
+                                    <text x="290" y="90" text-anchor="middle" fill="#388e3c" font-size="10">🔀</text>
+                                </g>
+                                
+                                <g class="network-node" style="animation-delay: 1s;">
+                                    <rect x="450" y="50" width="80" height="60" fill="#fff3e0" stroke="#f57c00" stroke-width="2" rx="10"/>
+                                    <text x="490" y="75" text-anchor="middle" fill="#f57c00" font-size="12" font-weight="bold">Server</text>
+                                    <text x="490" y="90" text-anchor="middle" fill="#f57c00" font-size="10">🖥️</text>
+                                </g>
+                                
+                                <!-- Client devices -->
+                                <g class="network-node" style="animation-delay: 1.5s;">
+                                    <rect x="150" y="200" width="60" height="50" fill="#fce4ec" stroke="#c2185b" stroke-width="2" rx="8"/>
+                                    <text x="180" y="220" text-anchor="middle" fill="#c2185b" font-size="10" font-weight="bold">PC 1</text>
+                                    <text x="180" y="235" text-anchor="middle" fill="#c2185b" font-size="12">💻</text>
+                                </g>
+                                
+                                <g class="network-node" style="animation-delay: 2s;">
+                                    <rect x="250" y="200" width="60" height="50" fill="#fce4ec" stroke="#c2185b" stroke-width="2" rx="8"/>
+                                    <text x="280" y="220" text-anchor="middle" fill="#c2185b" font-size="10" font-weight="bold">PC 2</text>
+                                    <text x="280" y="235" text-anchor="middle" fill="#c2185b" font-size="12">💻</text>
+                                </g>
+                                
+                                <g class="network-node" style="animation-delay: 2.5s;">
+                                    <rect x="350" y="200" width="60" height="50" fill="#fce4ec" stroke="#c2185b" stroke-width="2" rx="8"/>
+                                    <text x="380" y="220" text-anchor="middle" fill="#c2185b" font-size="10" font-weight="bold">PC 3</text>
+                                    <text x="380" y="235" text-anchor="middle" fill="#c2185b" font-size="12">💻</text>
+                                </g>
+                                
+                                <!-- Network connections -->
+                                <path d="M130 80 L250 80" fill="none" stroke="#2196f3" stroke-width="3" class="network-connection"/>
+                                <path d="M330 80 L450 80" fill="none" stroke="#4caf50" stroke-width="3" class="network-connection" style="animation-delay: 1s;"/>
+                                <path d="M290 110 L180 200" fill="none" stroke="#ff9800" stroke-width="2" class="network-connection" style="animation-delay: 2s;"/>
+                                <path d="M290 110 L280 200" fill="none" stroke="#ff9800" stroke-width="2" class="network-connection" style="animation-delay: 2.5s;"/>
+                                <path d="M290 110 L380 200" fill="none" stroke="#ff9800" stroke-width="2" class="network-connection" style="animation-delay: 3s;"/>
+                                
+                                <!-- Data packets animation -->
+                                <circle r="4" fill="#2196f3">
+                                    <animateMotion dur="3s" repeatCount="indefinite">
+                                        <path d="M130 80 L250 80"/>
+                                    </animateMotion>
+                                </circle>
+                                <circle r="4" fill="#4caf50">
+                                    <animateMotion dur="3s" repeatCount="indefinite" begin="1s">
+                                        <path d="M330 80 L450 80"/>
+                                    </animateMotion>
+                                </circle>
+                            </svg>
+                        </div>
+                        <p class="text-center mt-4 text-gray-700">
+                            <span class="font-semibold">🎨 Contoh Infografis Topologi Star</span><br>
+                            Visualisasi yang menarik untuk menjelaskan konsep jaringan kepada siswa
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Logo Design Process -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold mb-4 text-pink-600">🏷️ Proses Desain Logo TKJ</h3>
+                    <div class="bg-pink-50 p-6 rounded-2xl">
+                        <div class="grid md:grid-cols-4 gap-4">
+                            <div class="text-center">
+                                <div class="bg-white p-4 rounded-lg mb-2 design-tool">
+                                    <div class="text-4xl mb-2">✏️</div>
+                                    <p class="text-sm font-semibold text-pink-700">Sketch</p>
+                                </div>
+                                <p class="text-xs text-pink-600">Sketsa konsep awal</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-white p-4 rounded-lg mb-2 design-tool" style="animation-delay: 0.5s;">
+                                    <div class="text-4xl mb-2">🎨</div>
+                                    <p class="text-sm font-semibold text-pink-700">Color</p>
+                                </div>
+                                <p class="text-xs text-pink-600">Pemilihan warna</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-white p-4 rounded-lg mb-2 design-tool" style="animation-delay: 1s;">
+                                    <div class="text-4xl mb-2">🔤</div>
+                                    <p class="text-sm font-semibold text-pink-700">Typography</p>
+                                </div>
+                                <p class="text-xs text-pink-600">Pemilihan font</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-white p-4 rounded-lg mb-2 design-tool" style="animation-delay: 1.5s;">
+                                    <div class="text-4xl mb-2">✨</div>
+                                    <p class="text-sm font-semibold text-pink-700">Final</p>
+                                </div>
+                                <p class="text-xs text-pink-600">Logo final</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Logo Evolution Animation -->
+                        <div class="mt-6 bg-white p-4 rounded-lg">
+                            <h4 class="font-semibold text-pink-700 mb-3 text-center">🔄 Evolusi Logo TKJ</h4>
+                            <div class="flex justify-center items-center space-x-8">
+                                <div class="text-center">
+                                    <div class="w-20 h-20 bg-gray-200 rounded-lg flex items-center justify-center mb-2 pulse">
+                                        <span class="text-2xl">📝</span>
+                                    </div>
+                                    <p class="text-xs text-gray-600">Konsep 1</p>
+                                </div>
+                                <div class="text-xl text-gray-400">→</div>
+                                <div class="text-center">
+                                    <div class="w-20 h-20 bg-blue-100 rounded-lg flex items-center justify-center mb-2 pulse" style="animation-delay: 0.5s;">
+                                        <span class="text-2xl">🌐</span>
+                                    </div>
+                                    <p class="text-xs text-blue-600">Konsep 2</p>
+                                </div>
+                                <div class="text-xl text-gray-400">→</div>
+                                <div class="text-center">
+                                    <div class="w-20 h-20 bg-green-100 rounded-lg flex items-center justify-center mb-2 pulse" style="animation-delay: 1s;">
+                                        <span class="text-2xl">⚡</span>
+                                    </div>
+                                    <p class="text-xs text-green-600">Final</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UI Design Animation -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-green-600">📱 Desain UI Dashboard Jaringan</h3>
+                    <div class="bg-green-50 p-6 rounded-2xl">
+                        <div class="bg-white border-2 border-green-300 rounded-lg p-4" style="max-width: 500px; margin: 0 auto;">
+                            <div class="mb-4">
+                                <h4 class="font-bold text-green-700 mb-2">🖥️ Network Dashboard</h4>
+                                <div class="grid grid-cols-3 gap-2 mb-4">
+                                    <div class="bg-blue-100 p-2 rounded text-center design-tool">
+                                        <div class="text-lg mb-1 pulse">📊</div>
+                                        <p class="text-xs font-semibold text-blue-700">Bandwidth</p>
+                                        <p class="text-xs text-blue-600">85%</p>
+                                    </div>
+                                    <div class="bg-green-100 p-2 rounded text-center design-tool" style="animation-delay: 0.3s;">
+                                        <div class="text-lg mb-1 pulse">🟢</div>
+                                        <p class="text-xs font-semibold text-green-700">Status</p>
+                                        <p class="text-xs text-green-600">Online</p>
+                                    </div>
+                                    <div class="bg-red-100 p-2 rounded text-center design-tool" style="animation-delay: 0.6s;">
+                                        <div class="text-lg mb-1 pulse">⚠️</div>
+                                        <p class="text-xs font-semibold text-red-700">Alerts</p>
+                                        <p class="text-xs text-red-600">2</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Animated Chart -->
+                                <div class="bg-gray-50 p-3 rounded">
+                                    <h5 class="text-sm font-semibold text-gray-700 mb-2">📈 Traffic Monitor</h5>
+                                    <div class="flex items-end space-x-1 h-16">
+                                        <div class="bg-blue-400 rounded-t" style="width: 8px; height: 20px; animation: growBar 2s ease-out forwards;"></div>
+                                        <div class="bg-blue-400 rounded-t" style="width: 8px; height: 35px; animation: growBar 2s ease-out forwards; animation-delay: 0.2s;"></div>
+                                        <div class="bg-blue-400 rounded-t" style="width: 8px; height: 45px; animation: growBar 2s ease-out forwards; animation-delay: 0.4s;"></div>
+                                        <div class="bg-blue-400 rounded-t" style="width: 8px; height: 30px; animation: growBar 2s ease-out forwards; animation-delay: 0.6s;"></div>
+                                        <div class="bg-blue-400 rounded-t" style="width: 8px; height: 50px; animation: growBar 2s ease-out forwards; animation-delay: 0.8s;"></div>
+                                        <div class="bg-blue-400 rounded-t" style="width: 8px; height: 40px; animation: growBar 2s ease-out forwards; animation-delay: 1s;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-center mt-4 text-gray-700">
+                            <span class="font-semibold">📱 Contoh UI Dashboard Monitoring</span><br>
+                            Interface yang user-friendly untuk monitoring jaringan real-time
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section-content hidden">
+            <div class="bg-white rounded-3xl shadow-2xl p-8">
+                <h2 class="text-3xl font-bold text-center mb-6 text-orange-600">🧠 Kuis Desain Grafis untuk TKJ</h2>
+                
+                <div id="quiz-container">
+                    <div id="question-container" class="mb-6">
+                        <div class="bg-orange-50 p-6 rounded-2xl mb-4">
+                            <h3 class="text-xl font-bold mb-4 text-orange-700" id="question-text"></h3>
+                            <div id="options-container" class="space-y-3"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <div class="text-gray-600">
+                                Pertanyaan <span id="current-question">1</span> dari <span id="total-questions">5</span>
+                            </div>
+                            <button id="next-btn" onclick="nextQuestion()" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-full disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                Selanjutnya
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="result-container" class="hidden">
+                        <div class="text-center">
+                            <div class="text-6xl mb-4" id="result-emoji">🎉</div>
+                            <h3 class="text-2xl font-bold mb-4" id="result-title"></h3>
+                            <div class="bg-gradient-to-r from-orange-50 to-pink-50 p-6 rounded-2xl mb-6">
+                                <p class="text-xl mb-2">Skor Anda:</p>
+                                <p class="text-4xl font-bold text-orange-600" id="final-score"></p>
+                                <p class="text-gray-600 mt-2" id="score-message"></p>
+                            </div>
+                            <button onclick="restartQuiz()" class="bg-purple-500 hover:bg-purple-600 text-white px-8 py-3 rounded-full text-lg">
+                                🔄 Ulangi Kuis
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="container mx-auto text-center">
+            <p class="mb-2">🎨 SMK PERKASA 2 SUMEDANG - Pembelajaran Desain Grafis</p>
+            <p class="text-gray-400">Kelas XI TKJ | Tahun Ajaran 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // Graphic Design Quiz Data for TKJ Students
+        const quizData = [
+            {
+                question: "Apa prinsip desain yang paling penting untuk membuat infografis topologi jaringan yang mudah dipahami?",
+                options: [
+                    "Menggunakan warna sebanyak mungkin",
+                    "Hierarchy dan alignment untuk menunjukkan alur data",
+                    "Font yang besar dan tebal",
+                    "Menambahkan banyak efek visual"
+                ],
+                correct: 1
+            },
+            {
+                question: "Software mana yang paling cocok untuk membuat logo TKJ yang scalable?",
+                options: [
+                    "Microsoft Paint",
+                    "CorelDRAW (Vector-based)",
+                    "Photoshop saja",
+                    "PowerPoint"
+                ],
+                correct: 1
+            },
+            {
+                question: "Dalam teori warna, kombinasi warna apa yang paling tepat untuk dashboard monitoring jaringan?",
+                options: [
+                    "Warna-warna cerah dan mencolok",
+                    "Hijau untuk normal, kuning untuk warning, merah untuk error",
+                    "Hanya menggunakan warna hitam putih",
+                    "Warna random untuk setiap elemen"
+                ],
+                correct: 1
+            },
+            {
+                question: "Apa perbedaan utama antara raster dan vector dalam konteks desain untuk TKJ?",
+                options: [
+                    "Tidak ada perbedaan",
+                    "Raster untuk foto, Vector untuk logo dan diagram jaringan",
+                    "Vector hanya untuk gambar berwarna",
+                    "Raster lebih baik untuk semua keperluan"
+                ],
+                correct: 1
+            },
+            {
+                question: "Elemen desain apa yang paling penting dalam membuat poster edukasi keamanan jaringan?",
+                options: [
+                    "Banyak teks dan informasi detail",
+                    "Visual hierarchy, ikon yang jelas, dan call-to-action yang menonjol",
+                    "Background yang rumit",
+                    "Font yang bervariasi di setiap paragraf"
+                ],
+                correct: 1
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswer = null;
+
+        // Navigation Functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            
+            // Update nav button styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-white');
+            });
+            event.target.classList.add('ring-2', 'ring-white');
+
+            // Initialize quiz if quiz section is selected
+            if (sectionName === 'quiz') {
+                initQuiz();
+            }
+        }
+
+        // Quiz Functions
+        function initQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedAnswer = null;
+            document.getElementById('question-container').classList.remove('hidden');
+            document.getElementById('result-container').classList.add('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = quizData[currentQuestionIndex];
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            document.getElementById('total-questions').textContent = quizData.length;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option bg-white border-2 border-gray-200 p-4 rounded-xl cursor-pointer hover:border-orange-300 hover:bg-orange-50 transition-all duration-300';
+                optionDiv.innerHTML = `
+                    <label class="flex items-center cursor-pointer">
+                        <input type="radio" name="answer" value="${index}" class="mr-3 text-orange-500">
+                        <span>${option}</span>
+                    </label>
+                `;
+                
+                optionDiv.addEventListener('click', () => selectAnswer(index, optionDiv));
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            document.getElementById('next-btn').disabled = true;
+            selectedAnswer = null;
+        }
+
+        function selectAnswer(answerIndex, optionElement) {
+            // Remove previous selection
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('border-orange-500', 'bg-orange-100');
+            });
+            
+            // Highlight selected option
+            optionElement.classList.add('border-orange-500', 'bg-orange-100');
+            
+            // Update radio button
+            document.querySelector(`input[value="${answerIndex}"]`).checked = true;
+            
+            selectedAnswer = answerIndex;
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (selectedAnswer === null) return;
+            
+            // Check if answer is correct
+            if (selectedAnswer === quizData[currentQuestionIndex].correct) {
+                score++;
+            }
+            
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('question-container').classList.add('hidden');
+            document.getElementById('result-container').classList.remove('hidden');
+            
+            const percentage = Math.round((score / quizData.length) * 100);
+            document.getElementById('final-score').textContent = `${score}/${quizData.length} (${percentage}%)`;
+            
+            let emoji, title, message;
+            
+            if (percentage >= 80) {
+                emoji = '🏆';
+                title = 'Excellent! Siap Jadi Desainer TKJ!';
+                message = 'Anda menguasai desain grafis untuk keperluan teknis dengan sangat baik!';
+            } else if (percentage >= 60) {
+                emoji = '🎨';
+                title = 'Good Job! Terus Berkreasi!';
+                message = 'Pemahaman Anda tentang desain grafis cukup baik untuk TKJ!';
+            } else {
+                emoji = '📚';
+                title = 'Perlu Belajar Lebih Giat';
+                message = 'Pelajari kembali materi desain grafis dan praktik lebih banyak!';
+            }
+            
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('score-message').textContent = message;
+        }
+
+        function restartQuiz() {
+            initQuiz();
+        }
+
+        // Add CSS animation for growing bars
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes growBar {
+                from { transform: scaleY(0); }
+                to { transform: scaleY(1); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('overview');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'969efcdba1b5ce36',t:'MTc1NDMyMDI5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

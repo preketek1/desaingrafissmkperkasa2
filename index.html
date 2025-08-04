@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Desain Grafis Smk Perkasa 2 </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float { animation: float 3s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <div class="min-h-screen flex">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white shadow-md p-4">
+            <h2 class="text-2xl font-bold mb-4">📘 Desain Grafis SMK PERKASA 2</h2>
+            <label for="jurusanSelect" class="block mb-2 font-semibold">Pilih kelas:</label>
+            <select id="jurusanSelect" onchange="showJurusanContent()" class="w-full p-2 border rounded mb-4">
+                <option value="" disabled selected>Pilih kelas</option>
+                <option value="dkv">xi</option>
+                <option value="keperawatan">xii</option>
+            </select>
+
+            <!-- Menu DKV -->
+            <div id="menu-dkv" class="materi-menu hidden">
+                <button onclick="showSection('ringkasan-dkv')" class="nav-btn w-full text-left mb-2">📚 Ringkasan</button>
+                <button onclick="showSection('materi-dkv')" class="nav-btn w-full text-left mb-2">📄 Materi</button>
+                <button onclick="showSection('animasi-dkv')" class="nav-btn w-full text-left mb-2">🎬 Animasi</button>
+                <button onclick="showSection('kuis-dkv')" class="nav-btn w-full text-left">📝 Kuis</button>
+            </div>
+
+            <!-- Menu Keperawatan -->
+            <div id="menu-keperawatan" class="materi-menu hidden">
+                <button onclick="showSection('ringkasan-keperawatan')" class="nav-btn w-full text-left mb-2">📚 Ringkasan</button>
+                <button onclick="showSection('materi-keperawatan')" class="nav-btn w-full text-left mb-2">📄 Materi</button>
+                <button onclick="showSection('animasi-keperawatan')" class="nav-btn w-full text-left mb-2">🎬 Animasi</button>
+                <button onclick="showSection('kuis-keperawatan')" class="nav-btn w-full text-left">📝 Kuis</button>
+            </div>
+
+            <!-- Menu Bisnis -->
+            <div id="menu-otkp" class="materi-menu hidden">
+                <button onclick="showSection('ringkasan-bisnis')" class="nav-btn w-full text-left mb-2">📚 Ringkasan</button>
+                <button onclick="showSection('materi-bisnis')" class="nav-btn w-full text-left mb-2">📄 Materi</button>
+                <button onclick="showSection('animasi-bisnis')" class="nav-btn w-full text-left mb-2">🎬 Animasi</button>
+                <button onclick="showSection('kuis-bisnis')" class="nav-btn w-full text-left">📝 Kuis</button>
+            </div>
+        </div>
+
+        <!-- Konten Utama -->
+        <div class="flex-1 p-6">
+            <!-- Section DKV -->
+            <div id="ringkasan-dkv" class="section-content hidden">Konten ringkasan DKV di sini...</div>
+            <div id="materi-dkv" class="section-content hidden">Konten materi DKV di sini...</div>
+            <div id="animasi-dkv" class="section-content hidden">Konten animasi DKV di sini...</div>
+            <div id="kuis-dkv" class="section-content hidden">Konten kuis DKV di sini...</div>
+
+            <!-- Section Keperawatan -->
+            <div id="ringkasan-keperawatan" class="section-content hidden">Konten ringkasan Keperawatan di sini...</div>
+            <div id="materi-keperawatan" class="section-content hidden">Konten materi Keperawatan di sini...</div>
+            <div id="animasi-keperawatan" class="section-content hidden">Konten animasi Keperawatan di sini...</div>
+            <div id="kuis-keperawatan" class="section-content hidden">Konten kuis Keperawatan di sini...</div>
+
+            <!-- Section Bisnis -->
+            <div id="ringkasan-bisnis" class="section-content hidden">Konten ringkasan MPLB di sini...</div>
+            <div id="materi-bisnis" class="section-content hidden">Konten materi MPLB di sini...</div>
+            <div id="animasi-bisnis" class="section-content hidden">Konten animasi MPLB di sini...</div>
+            <div id="kuis-bisnis" class="section-content hidden">Konten kuis MPLB di sini...</div>
+
+            <!-- Tempat menampilkan isi file jurusan -->
+            <div id="kontenJurusan" class="mt-4 p-4 bg-white rounded shadow">
+                <p class="text-gray-500">Konten akan muncul di sini setelah memilih jurusan.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showJurusanContent() {
+            const selected = document.getElementById("jurusanSelect").value;
+
+            // Sembunyikan semua menu
+            document.querySelectorAll('.materi-menu').forEach(menu => menu.classList.add('hidden'));
+
+            // Sembunyikan semua konten
+            document.querySelectorAll('.section-content').forEach(section => section.classList.add('hidden'));
+
+            // Tampilkan menu sesuai pilihan
+            const menu = document.getElementById(`menu-${selected}`);
+            if (menu) menu.classList.remove('hidden');
+
+            // Tampilkan isi file sesuai pilihan
+            let file = `${selected}.html`;
+            fetch(file)
+                .then(response => {
+                    if (!response.ok) throw new Error("Gagal memuat konten");
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById("kontenJurusan").innerHTML = html;
+                })
+                .catch(error => {
+                    document.getElementById("kontenJurusan").innerHTML = `<p class="text-red-500">${error.message}</p>`;
+                });
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section-content').forEach(section => section.classList.add('hidden'));
+            const section = document.getElementById(sectionId);
+            if (section) section.classList.remove('hidden');
+        }
+    </script>
+    <script>
+      function showJurusanContent() {
+        const selected = document.getElementById("jurusanSelect").value;
+        if (selected) {
+          window.location.href = `${selected}.html`;
+        }
+      }
+    </script>
+    
+</body>
+</html>
